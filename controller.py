@@ -234,10 +234,10 @@ while True:
         if pixel["poke"] and pixel_state.lower() != pixel["state"].lower():
             # poke the pixel again just in case
             print(
-                "!! repoking pixel: "
-                + pixel_state.lower()
-                + " - "
+                f"!! repoking pixel {pixel['x']}, {pixel['y']}: requested"
                 + pixel["state"].lower()
+                + ", read "
+                + pixel_state.lower()
             )
 
             home()
