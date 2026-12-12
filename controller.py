@@ -41,7 +41,7 @@ def send_gcode(grbl, gcode):
             # check status
             grbl.write(b"?")
             grbl_status = grbl.readline().decode("utf-8", errors="replace").strip()
-            while grbl_status.find("Idle".encode()) == -1:
+            while "Idle" not in grbl_status:
                 if grbl_status:
                     print("\t\t", grbl_status)
                 grbl.write(b"?")
