@@ -74,22 +74,20 @@ def poke_pixel(x, y):
     y_real = y * config["pixel_height"] + config["y_offset"]
 
     # move to pixel
-    send_gcode(grbl, "G0 X" + str(x_real) + " Y" + str(y_real))
+    send_gcode(grbl, f"G0 X{x_real:.3f} Y{y_real:.3f}")
 
     # poke pixel
     send_gcode(
         grbl,
-        "G0 Z4.2 X"
-        + str(x_real + config["poke_offset"]["x"])
-        + " Y"
-        + str(y_real + config["poke_offset"]["y"]),
+        f"G0 Z4.2 X{x_real + config['poke_offset']['x']:.3f} "
+        f"Y{y_real + config['poke_offset']['y']:.3f}",
     )
 
     # move right to clear pixel
-    send_gcode(grbl, "G0 X" + str(x_real + config["retract_offset"]["x"]))
+    send_gcode(grbl, f"G0 X{x_real + config['retract_offset']['x']:.3f}")
 
     # retract
-    send_gcode(grbl, "G0 Z0 Y" + str(y_real + config["retract_offset"]["y"]))
+    send_gcode(grbl, f"G0 Z0 Y{y_real + config['retract_offset']['y']:.3f}")
 
     # back off
     send_gcode(grbl, "G0 Z0.2")
@@ -102,11 +100,8 @@ def read_pixel(x, y):
     # move to reading position
     send_gcode(
         grbl,
-        "G1 X"
-        + str(x_real + config["read_offset"]["x"])
-        + " Y"
-        + str(y_real + config["read_offset"]["y"])
-        + "F5000",
+        f"G1 X{x_real + config['read_offset']['x']:.3f} "
+        f"Y{y_real + config['read_offset']['y']:.3f} F5000",
     )
 
     return "O" if pigpio.read(config["pins"]["reflective_sensor"]) else "X"
